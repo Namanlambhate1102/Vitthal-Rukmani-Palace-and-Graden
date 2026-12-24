@@ -1,0 +1,275 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: 'Montserrat', system-ui, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: #29231F;
+    background: #F7F3EB;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 500;
+  }
+
+  :focus-visible {
+    outline: 2px solid #D4AF37;
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: #D4AF37;
+    color: #29231F;
+  }
+}
+
+@layer components {
+  /* Woven zari border, after the borders of a Paithani sari */
+  .zari {
+    height: 14px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 14' width='28' height='14'%3E%3Cpath d='M14 1.5 21 7l-7 5.5L7 7z' fill='none' stroke='%23D4AF37' stroke-width='1'/%3E%3Cpath d='M14 4.8 17.2 7 14 9.2 10.8 7z' fill='%23D4AF37'/%3E%3Cpath d='M0 7h7M21 7h7' stroke='%23D4AF37' stroke-width='1'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-position: center;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm px-8 py-3.5 text-[15px] font-medium tracking-wide transition-colors duration-200 bg-gold text-deep hover:bg-gold-light;
+  }
+
+  .btn-outline-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm px-8 py-3.5 text-[15px] font-medium tracking-wide transition-colors duration-200 border border-gold/60 text-gold-light hover:bg-gold/10 hover:border-gold;
+  }
+
+  .btn-outline-royal {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm px-8 py-3.5 text-[15px] font-medium tracking-wide transition-colors duration-200 border border-royal text-royal hover:bg-royal hover:text-cream;
+  }
+
+  .btn-royal {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm px-8 py-3.5 text-[15px] font-medium tracking-wide transition-colors duration-200 bg-royal text-cream hover:bg-deep;
+  }
+}
+
+/* The one orchestrated moment: the hero settles in on page load */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: scale(1.07);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.hero-in {
+  opacity: 0;
+  animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  animation-delay: var(--d, 0s);
+}
+
+.hero-img {
+  animation: settle 2.8s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-in {
+    opacity: 1;
+    animation: none;
+  }
+  .hero-img {
+    animation: none;
+  }
+}
+
+/* ---------- Motion system ---------- */
+
+.hero-in,
+.hero-img {
+  animation-play-state: paused;
+}
+.is-ready .hero-in,
+.is-ready .hero-img {
+  animation-play-state: running;
+}
+
+/* Scroll-triggered entrances */
+.rv {
+  opacity: 0;
+  transition:
+    opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    clip-path 1.3s cubic-bezier(0.65, 0, 0.2, 1);
+  transition-delay: var(--d, 0s);
+}
+.rv-up { transform: translate3d(0, 36px, 0); }
+.rv-left { transform: translate3d(-56px, 0, 0); }
+.rv-right { transform: translate3d(56px, 0, 0); }
+.rv-unveil { opacity: 1; clip-path: inset(0 0 100% 0); }
+.rv-arch { opacity: 1; clip-path: inset(100% 0 0 0); }
+.rv.in { opacity: 1; transform: none; }
+.rv-unveil.in,
+.rv-arch.in { clip-path: inset(-60px); }
+
+/* Headline words rising out of a mask */
+.sw-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0.08em 0 0.16em;
+  margin: -0.08em 0 -0.16em;
+}
+.sw {
+  display: inline-block;
+}
+
+/* Ornament draws itself outward from the diamond */
+.orn-l, .orn-r {
+  transform: scaleX(0);
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.35s;
+}
+.orn-l { transform-origin: right; }
+.orn-r { transform-origin: left; }
+.orn-d {
+  scale: 0;
+  transition: scale 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) 0.2s;
+}
+.orn.in .orn-l,
+.orn.in .orn-r { transform: scaleX(1); }
+.orn.in .orn-d { scale: 1; }
+
+/* Opening gates */
+@keyframes gate-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.gate-in {
+  opacity: 0;
+  animation: gate-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+/* Marquee ribbon */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Slow rotation for mandalas */
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+.spin-slow { animation: spin-slow 180s linear infinite; }
+.mandala * { vector-effect: non-scaling-stroke; }
+
+/* Outlined ghost lettering */
+.ghost-text {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(128,1,31, 0.28);
+}
+.ghost-text-light {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(212,175,55, 0.3);
+}
+
+/* Hero scroll cue */
+@keyframes cue {
+  from { transform: translateY(0); }
+  to { transform: translateY(300%); }
+}
+.scroll-cue::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -50%;
+  width: 100%;
+  height: 50%;
+  background: linear-gradient(to bottom, transparent, #D4AF37);
+  animation: cue 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rv, .rv-up, .rv-left, .rv-right, .rv-unveil, .rv-arch {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+  .sw { transform: none !important; transition: none !important; }
+  .orn-l, .orn-r { transform: none !important; transition: none !important; }
+  .orn-d { scale: 1 !important; transition: none !important; }
+  .gate-in { opacity: 1; animation: none; }
+  .marquee-track, .spin-slow, .scroll-cue::after { animation: none; }
+}
+
+/* ---------- Brand design: burgundy, gold, ivory, charcoal ---------- */
+h1, h2, h1.font-serif, h2.font-serif { font-family: 'Playfair Display', Georgia, serif; text-wrap: balance; }
+h3, h4 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; }
+header { box-shadow: 0 1px 0 rgba(212, 175, 55, 0.45); }
+.btn-gold, .btn-royal, .btn-outline-gold, .btn-outline-royal { border-radius: 999px; }
+.orn-d { background-color: #d4af37; }
+
+/* the one signature shape: a palace arch */
+.hero-arch {
+  aspect-ratio: 4 / 5; max-height: 68vh; margin: 0 auto; padding: 10px;
+  border: 1px solid #d4af37; border-radius: 999px 999px 24px 24px;
+}
+.hero-arch img { border-radius: 999px 999px 16px 16px; background: #80011f; }
+
+section figure.flex {
+  margin: 0 0.6rem; padding: 2rem 1.75rem; border-radius: 24px;
+  border: 1px solid rgba(212, 175, 55, 0.6); border-top: 4px solid #d4af37;
+}
+@media (max-width: 767px) { section figure.flex { margin: 0; } }
+
+/* ---------- Metallic gold, centred on #D4AF37 ---------- */
+:root {
+  --foil: linear-gradient(115deg, #8a6418 0%, #c79a2b 18%, #f9e9a8 34%, #d4af37 50%, #a97c1f 64%, #f4d976 82%, #b98d25 100%);
+}
+h1 .text-gold .sw,
+:is(.bg-royal, .bg-maroon, .bg-deep) h2 .sw,
+:is(.bg-royal, .bg-maroon, .bg-deep) h2:not(:has(.sw)):not(:has(span)),
+.text-gold.tabular-nums {
+  background: var(--foil);
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+}
+.btn-gold { background-image: var(--foil); background-size: 180% 100%; box-shadow: inset 0 1px 0 #fbefbc, 0 8px 22px rgba(41, 35, 31, 0.3); transition: background-position .6s ease; }
+.btn-gold:hover { background-position: 100% 0; }
+.btn-outline-gold { border-color: #d4af37; color: #f4d976; }
+header::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--foil); }
+.hero-arch { position: relative; border: 3px solid transparent; background: linear-gradient(#80011f, #80011f) padding-box, var(--foil) border-box; outline: 1px solid rgba(212, 175, 55, .6); outline-offset: 10px; box-shadow: 0 30px 60px rgba(41, 35, 31, .45); }
+div.rounded-t-full.p-2 { border: 2px solid transparent; background: linear-gradient(#f7f3eb, #f7f3eb) padding-box, var(--foil) border-box; }
+.orn-l, .orn-r { height: 2px; }
+.orn-d { background: var(--foil); }
+section figure.flex { border-top: 0; background: var(--foil) top / 100% 4px no-repeat, #f7f3eb; box-shadow: 0 16px 34px rgba(128, 1, 31, .1); overflow: hidden; }
+/* headings: top-to-bottom shine so every word matches */
+h1 .text-gold .sw,
+:is(.bg-royal, .bg-maroon, .bg-deep) h2 .sw,
+:is(.bg-royal, .bg-maroon, .bg-deep) h2:not(:has(.sw)):not(:has(span)),
+.text-gold.tabular-nums {
+  background-image: linear-gradient(180deg, #fbefbc 15%, #e8c659 48%, #d4af37 62%, #b98d25 74%, #f4d976 95%);
+}
